@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+
+	<div id="energie"></div>
+	
+	<script>
+		var randomNumber = Math.floor(Math.random() * 101);
+
+		var textToAdd;
+
+		var textsBelow20 = ['0-20 Text 1', '0-20 Text 2', '0-20 Text 3'];
+		var textsBelow40 = ['20-40 Text 1', '20-40 Text 2', '20-40 Text 3'];
+		var textsBelow60 = ['40-60 Text 1', '40-60 Text 2', '40-60 Text 3'];
+		var textsBelow80 = ['60-80 Text 1', '60-80 Text 2', '60-80 Text 3'];
+		var textsBelow100 = ['80-100 Text 1', '80-100  Text 2', '80-100 Text 3'];
+		var texts100 = ['100 Text 1', '100 Text 2', '100 Text 3'];
+
+		if(randomNumber <= 20){
+		  textToAdd = textsBelow20[Math.floor(Math.random() * textsBelow20.length)];
+		}
+		else if(randomNumber <= 40){
+		  textToAdd = textsBelow40[Math.floor(Math.random() * textsBelow40.length)]
+		}
+		else if(randomNumber <= 60){
+		  textToAdd = textsBelow60[Math.floor(Math.random() * textsBelow60.length)]
+		}
+		else if(randomNumber <= 80){
+		  textToAdd = textsBelow80[Math.floor(Math.random() * textsBelow80.length)]
+		}
+		else if(randomNumber < 100){
+		  textToAdd = textsBelow100[Math.floor(Math.random() * textsBelow100.length)]
+		}
+		else if(randomNumber == 100){
+		  textToAdd = texts100[Math.floor(Math.random() * texts100.length)]
+		}
+
+		var output = 'Du hast heute ' + randomNumber + '% Energie. ' + textToAdd;
+
+		document.getElementById('energie').innerHTML = output;
+	</script>
+
+</html>
