@@ -1,36 +1,42 @@
-<?php
-// Generate random number between 0 and 100
-$randomNumber = rand(0, 100);
+<!DOCTYPE html>
+<html>
 
-// Define text arrays
-$textsBelow20 = ['0-20 Text 1', '0-20 Text 2', '0-20 Text 3'];
-$textsBelow40 = ['20-40 Text 1', '20-40 Text 2', '20-40 Text 3'];
-$textsBelow60 = ['40-60 Text 1', '40-60 Text 2', '40-60 Text 3'];
-$textsBelow80 = ['60-80 Text 1', '60-80 Text 2', '60-80 Text 3'];
-$textsBelow100 = ['80-100 Text 1', '80-100 Text 2', '80-100 Text 3'];
-$texts100 = ['100 Text 1', '100 Text 2', '100 Text 3'];
+	<div id="energie"></div>
+	
+	<script>
+		var randomNumber = Math.floor(Math.random() * 101);
 
-// Select text based on random number
-if ($randomNumber <= 20) {
-    $textToAdd = $textsBelow20[array_rand($textsBelow20)];
-} elseif ($randomNumber <= 40) {
-    $textToAdd = $textsBelow40[array_rand($textsBelow40)];
-} elseif ($randomNumber <= 60) {
-    $textToAdd = $textsBelow60[array_rand($textsBelow60)];
-} elseif ($randomNumber <= 80) {
-    $textToAdd = $textsBelow80[array_rand($textsBelow80)];
-} elseif ($randomNumber < 100) {
-    $textToAdd = $textsBelow100[array_rand($textsBelow100)];
-} else { // $randomNumber == 100
-    $textToAdd = $texts100[array_rand($texts100)];
-}
+		var textToAdd;
 
-// Create output string
-$output = 'Du hast heute ' . $randomNumber . '% Energie. ' . $textToAdd;
+		var textsBelow20 = ['0-20 Text 1', '0-20 Text 2', '0-20 Text 3'];
+		var textsBelow40 = ['20-40 Text 1', '20-40 Text 2', '20-40 Text 3'];
+		var textsBelow60 = ['40-60 Text 1', '40-60 Text 2', '40-60 Text 3'];
+		var textsBelow80 = ['60-80 Text 1', '60-80 Text 2', '60-80 Text 3'];
+		var textsBelow100 = ['80-100 Text 1', '80-100  Text 2', '80-100 Text 3'];
+		var texts100 = ['100 Text 1', '100 Text 2', '100 Text 3'];
 
-// Set proper header for plain text
-header('Content-Type: text/plain; charset=utf-8');
+		if(randomNumber <= 20){
+		  textToAdd = textsBelow20[Math.floor(Math.random() * textsBelow20.length)];
+		}
+		else if(randomNumber <= 40){
+		  textToAdd = textsBelow40[Math.floor(Math.random() * textsBelow40.length)]
+		}
+		else if(randomNumber <= 60){
+		  textToAdd = textsBelow60[Math.floor(Math.random() * textsBelow60.length)]
+		}
+		else if(randomNumber <= 80){
+		  textToAdd = textsBelow80[Math.floor(Math.random() * textsBelow80.length)]
+		}
+		else if(randomNumber < 100){
+		  textToAdd = textsBelow100[Math.floor(Math.random() * textsBelow100.length)]
+		}
+		else if(randomNumber == 100){
+		  textToAdd = texts100[Math.floor(Math.random() * texts100.length)]
+		}
 
-// Output just the text (no HTML)
-echo $output;
-?>
+		var output = 'Du hast heute ' + randomNumber + '% Energie. ' + textToAdd;
+
+		document.getElementById('energie').innerHTML = output;
+	</script>
+
+</html>
